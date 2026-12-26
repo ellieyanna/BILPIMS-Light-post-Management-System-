@@ -1,0 +1,2 @@
+# Nothing in this folder may be opened from a browser (PHP includes still work).
+Require all denied
