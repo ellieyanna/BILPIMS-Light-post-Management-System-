@@ -36,7 +36,7 @@ if (!$repair) {
 
 // Store deleted record in a JSON file OUTSIDE the web root so it is not
 // publicly accessible. Adjust this path to suit your server layout.
-$file_path = dirname(__DIR__, 2) . '/bilpims_data/deleted_repairs.json';
+$file_path = dirname(__DIR__, 3) . '/bilpims_data/deleted_repairs.json';
 $dir = dirname($file_path);
 if (!is_dir($dir)) {
     mkdir($dir, 0750, true);

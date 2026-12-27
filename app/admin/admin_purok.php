@@ -81,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->close();
 
             // Save to JSON outside the web root
-            $file_path = dirname(__DIR__, 2) . '/bilpims_data/deleted_poles.json';
+            $file_path = dirname(__DIR__, 3) . '/bilpims_data/deleted_poles.json';
             $dir = dirname($file_path);
             if (!is_dir($dir)) mkdir($dir, 0750, true);
             $deleted   = file_exists($file_path) ? (json_decode(file_get_contents($file_path), true) ?? []) : [];

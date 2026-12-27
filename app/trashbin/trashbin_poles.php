@@ -10,7 +10,7 @@ if (empty($_SESSION['uid'])) {
 $current_area = trim($_GET['area'] ?? '');
 
 // JSON stored OUTSIDE the web root (set same path as admin_purok.php uses)
-$file_path = dirname(__DIR__, 2) . '/bilpims_data/deleted_poles.json';
+$file_path = dirname(__DIR__, 3) . '/bilpims_data/deleted_poles.json';
 
 function getDeletedPoles($file_path) {
     if (!file_exists($file_path)) return [];

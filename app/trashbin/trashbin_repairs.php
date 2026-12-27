@@ -11,7 +11,7 @@ $area        = trim($_GET['area']        ?? '');
 $pole_number = trim($_GET['pole_number'] ?? '');
 
 // JSON stored OUTSIDE the web root (same path as delete_repair.php uses)
-$file_path = dirname(__DIR__, 2) . '/bilpims_data/deleted_repairs.json';
+$file_path = dirname(__DIR__, 3) . '/bilpims_data/deleted_repairs.json';
 
 function getDeletedRepairs($file_path) {
     if (!file_exists($file_path)) return [];

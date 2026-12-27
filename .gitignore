@@ -1,11 +1,14 @@
 # Real records (names and phone numbers): keep these off GitHub.
 # Only the structure files below are shared.
-/database/*.sql
-!/database/bilpims_schema.sql
-!/database/schema_update.sql
+/app/database/*.sql
+!/app/database/bilpims_schema.sql
+!/app/database/schema_update.sql
+
+bilpims_original*.sql
+bilpims_data/
 
 # Photos uploaded by users
-/uploads/
+/app/uploads/
 
 # Secrets and local clutter
 .env
