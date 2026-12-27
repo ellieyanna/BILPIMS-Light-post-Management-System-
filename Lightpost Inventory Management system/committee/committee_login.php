@@ -40,7 +40,7 @@
         <label for="password">Password:</label>
         <input type="password" id="password" placeholder="Enter your password">
         <div class="show-password-container" onclick="togglePassword()">
-            <img id="eye-icon" src="../assets/images/closed-eye-icon.png" alt="Show Password">
+            <img id="eye-icon" src="../styles/images/closed-eye-icon.png" alt="Show Password">
         </div>
         <div class="forgot-password" onclick="openModal()">Forgot Password?</div>
         <div id="password-error" class="field-error"></div>
@@ -89,7 +89,7 @@
             });
     };
     window.checkEmail=function(){const email=document.getElementById('email').value,valid=emailRegex.test(email);document.getElementById('email-error').textContent=(email&&!valid)?'Please enter a valid email address.':'';};
-    window.togglePassword=function(){const field=document.getElementById('password'),icon=document.getElementById('eye-icon'),show=field.type==='password';field.type=show?'text':'password';icon.src=show?'../assets/images/open-eye-icon.png':'../assets/images/closed-eye-icon.png';};
+    window.togglePassword=function(){const field=document.getElementById('password'),icon=document.getElementById('eye-icon'),show=field.type==='password';field.type=show?'text':'password';icon.src=show?'../styles/images/open-eye-icon.png':'../styles/images/closed-eye-icon.png';};
     window.openModal=()=>{document.getElementById('forgotPasswordModal').style.display='block';};
     window.closeModal=()=>{document.getElementById('forgotPasswordModal').style.display='none';};
     window.resetPassword=function(){const email=document.getElementById('reset-email').value.trim(),errEl=document.getElementById('modal-error'),succEl=document.getElementById('modal-success');errEl.textContent=succEl.textContent='';if(!email||!emailRegex.test(email)){errEl.textContent='Please enter a valid email.';return;}sendPasswordResetEmail(auth,email).then(()=>{succEl.textContent='Reset link sent!';document.getElementById('reset-email').value='';}).catch(err=>{errEl.textContent=err.message;});};

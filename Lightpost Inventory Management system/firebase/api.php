@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || ($_SERVER['HTTP_X_REQUESTED_WITH'] 
     fail('invalid-request', 'Invalid request.');
 }
 
-require __DIR__ . '/../database/db_connect.php';
+require __DIR__ . '/database/db_connect.php';
 
 $action = $_GET['action'] ?? '';
 $input  = json_decode(file_get_contents('php://input'), true);
@@ -102,8 +102,8 @@ function adminCount() {
 }
 
 function deletePhotoFile($url) {
-    if (preg_match('~^\.\./uploads/profile_photos/([a-f0-9]+\.(?:jpg|png|gif|webp))$~', $url, $m)) {
-        $file = __DIR__ . '/../uploads/profile_photos/' . $m[1];
+    if (preg_match('~^\.\./firebase/uploads/profile_photos/([a-f0-9]+\.(?:jpg|png|gif|webp))$~', $url, $m)) {
+        $file = __DIR__ . '/uploads/profile_photos/' . $m[1];
         if (is_file($file)) unlink($file);
     }
 }
@@ -254,11 +254,11 @@ try {
             $info = getimagesize($file['tmp_name']);
             $ext  = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_GIF => 'gif', IMAGETYPE_WEBP => 'webp'][$info[2] ?? 0] ?? null;
             if (!$ext) fail('upload-invalid', 'Please choose a JPG, PNG, GIF or WEBP image.');
-            $dir = __DIR__ . '/../uploads/profile_photos';
+            $dir = __DIR__ . '/uploads/profile_photos';
             if (!is_dir($dir)) mkdir($dir, 0755, true);
             $name = bin2hex(random_bytes(16)) . '.' . $ext;
             if (!move_uploaded_file($file['tmp_name'], "$dir/$name")) fail('upload-failed', 'The photo could not be saved.', 500);
-            $url  = "../uploads/profile_photos/$name";
+            $url  = "../firebase/uploads/profile_photos/$name";
             $stmt = $conn->prepare("UPDATE users SET photo_url = ? WHERE uid = ?");
             $stmt->bind_param("ss", $url, $me['uid']);
             $stmt->execute();

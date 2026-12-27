@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '../database/db_connect.php';
+include '../firebase/database/db_connect.php';
 
 if (empty($_SESSION['uid'])) {
     header("Location: ../index.php");

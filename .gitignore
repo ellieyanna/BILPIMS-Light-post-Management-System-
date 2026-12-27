@@ -1,14 +1,14 @@
 # Real records (names and phone numbers): keep these off GitHub.
 # Only the structure files below are shared.
-/app/database/*.sql
-!/app/database/bilpims_schema.sql
-!/app/database/schema_update.sql
+/Lightpost Inventory Management system/firebase/database/*.sql
+!/Lightpost Inventory Management system/firebase/database/bilpims_schema.sql
+!/Lightpost Inventory Management system/firebase/database/schema_update.sql
 
 bilpims_original*.sql
 bilpims_data/
 
 # Photos uploaded by users
-/app/uploads/
+/Lightpost Inventory Management system/firebase/uploads/
 
 # Secrets and local clutter
 .env
@@ -21,3 +21,6 @@ desktop.ini
 .vscode/
 .idea/
 .claude/
+
+# Local shortcut only: sends http://localhost/lightpost/ to the system folder
+/index.php

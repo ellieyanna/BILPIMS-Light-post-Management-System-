@@ -78,7 +78,7 @@
         <label for="password">Password:</label>
         <input type="password" id="password" placeholder="Enter your password">
         <div class="show-password-container" onclick="togglePassword()">
-            <img id="eye-icon" src="../assets/images/closed-eye-icon.png" alt="Show Password">
+            <img id="eye-icon" src="../styles/images/closed-eye-icon.png" alt="Show Password">
         </div>
         <div id="password-error" class="field-error"></div>
     </div>
@@ -165,7 +165,7 @@
         const icon  = document.getElementById('eye-icon');
         const show  = field.type === 'password';
         field.type  = show ? 'text'     : 'password';
-        icon.src    = show ? '../assets/images/open-eye-icon.png' : '../assets/images/closed-eye-icon.png';
+        icon.src    = show ? '../styles/images/open-eye-icon.png' : '../styles/images/closed-eye-icon.png';
         icon.alt    = show ? 'Hide Password' : 'Show Password';
     };
 

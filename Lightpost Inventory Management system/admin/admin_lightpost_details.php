@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '../database/db_connect.php';
+include '../firebase/database/db_connect.php';
 
 if (empty($_SESSION['uid'])) {
     header("Location: ../index.php");
@@ -247,7 +247,7 @@ unset($_SESSION['update_message']);
 <div class="container">
     <div class="page-header">
         <button class="back-btn" onclick="goBack()">
-            <img src="../assets/images/back_icon.png" alt="Back">
+            <img src="../styles/images/back_icon.png" alt="Back">
         </button>
         <h1><?php echo $isNewLightpost ? "New Lightpost" : htmlspecialchars($pole_number); ?></h1>
         <div class="page-header-actions">
@@ -255,7 +255,7 @@ unset($_SESSION['update_message']);
                 <i class="fas fa-trash-restore"></i> Deleted Files
             </button>
             <div class="profile-button" onclick="toggleProfileModal()">
-                <img id="profilePhoto" src="../assets/images/default_profile.png" alt="Profile">
+                <img id="profilePhoto" src="../styles/images/default_profile.png" alt="Profile">
             </div>
         </div>
     </div>
@@ -264,7 +264,7 @@ unset($_SESSION['update_message']);
     <div id="profileModal" class="profile-modal">
         <div class="profile-header">
             <div class="profile-photo-container">
-                <img id="profilePhotoLarge" src="../assets/images/default_profile.png" alt="Profile Photo" class="profile-photo">
+                <img id="profilePhotoLarge" src="../styles/images/default_profile.png" alt="Profile Photo" class="profile-photo">
                 <button class="change-photo-btn" onclick="document.getElementById('photoInput').click()">+</button>
             </div>
             <div class="profile-name">
@@ -289,19 +289,19 @@ unset($_SESSION['update_message']);
                 <div class="password-input-wrapper">
                     <input type="password" id="currentPassword" placeholder="Current Password">
                     <div class="show-password-container" onclick="togglePassword('currentPassword')">
-                        <img src="../assets/images/closed-eye-icon.png" alt="Show Password">
+                        <img src="../styles/images/closed-eye-icon.png" alt="Show Password">
                     </div>
                 </div>
                 <div class="password-input-wrapper">
                     <input type="password" id="newPassword" placeholder="New Password">
                     <div class="show-password-container" onclick="togglePassword('newPassword')">
-                        <img src="../assets/images/closed-eye-icon.png" alt="Show Password">
+                        <img src="../styles/images/closed-eye-icon.png" alt="Show Password">
                     </div>
                 </div>
                 <div class="password-input-wrapper">
                     <input type="password" id="confirmPassword" placeholder="Confirm New Password">
                     <div class="show-password-container" onclick="togglePassword('confirmPassword')">
-                        <img src="../assets/images/closed-eye-icon.png" alt="Show Password">
+                        <img src="../styles/images/closed-eye-icon.png" alt="Show Password">
                     </div>
                 </div>
                 <div class="form-buttons">
@@ -314,7 +314,7 @@ unset($_SESSION['update_message']);
                 <div class="password-input-wrapper">
                     <input type="password" id="currentPasswordEmail" placeholder="Current Password">
                     <div class="show-password-container" onclick="togglePassword('currentPasswordEmail')">
-                        <img src="../assets/images/closed-eye-icon.png" alt="Show Password">
+                        <img src="../styles/images/closed-eye-icon.png" alt="Show Password">
                     </div>
                 </div>
                 <input type="email" id="newEmail" placeholder="New Email Address">
@@ -399,7 +399,7 @@ unset($_SESSION['update_message']);
                                    value="<?php echo htmlspecialchars($contact['contact_number']); ?>"
                                    pattern="[0-9]{4}-[0-9]{3}-[0-9]{4}" placeholder="0000-000-0000">
                             <button type="button" class="delete-btn" onclick="deleteInput(this)">
-                                <img src="../assets/images/delete_icon.png" alt="Delete">
+                                <img src="../styles/images/delete_icon.png" alt="Delete">
                             </button>
                         </div>
                         <?php endforeach; ?>
@@ -416,7 +416,7 @@ unset($_SESSION['update_message']);
                             <input type="date" name="date_installed[]"
                                    value="<?php echo htmlspecialchars($date['date_installed']); ?>">
                             <button type="button" class="delete-btn" onclick="deleteInput(this)">
-                                <img src="../assets/images/delete_icon.png" alt="Delete">
+                                <img src="../styles/images/delete_icon.png" alt="Delete">
                             </button>
                         </div>
                         <?php endforeach; ?>
@@ -522,10 +522,10 @@ unset($_SESSION['update_message']);
                     <td>
                         <div class="action-icons">
                             <button class="icon-button" onclick="editRepair(<?php echo (int)$repair['id']; ?>)">
-                                <img src="../assets/images/edit_icon.png" alt="Edit">
+                                <img src="../styles/images/edit_icon.png" alt="Edit">
                             </button>
                             <button class="icon-button" onclick="deleteRepair(<?php echo (int)$repair['id']; ?>)">
-                                <img src="../assets/images/delete_icon.png" alt="Delete">
+                                <img src="../styles/images/delete_icon.png" alt="Delete">
                             </button>
                         </div>
                     </td>
@@ -698,7 +698,7 @@ unset($_SESSION['update_message']);
             const isVerified = isAdmin || u.emailVerified === 'verified';
             const rowStyle   = isAdmin ? 'style="background-color:pink;"' : isVerified ? 'style="background-color:lightblue;"' : '';
             html += `<tr ${rowStyle}>
-                <td><img src="${u.photoURL || '../assets/images/default_profile.png'}" class="user-photo" alt=""></td>
+                <td><img src="${u.photoURL || '../styles/images/default_profile.png'}" class="user-photo" alt=""></td>
                 <td>${htmlEsc(u.firstName)} ${htmlEsc(u.lastName)}</td>
                 <td>${htmlEsc(u.email)}</td><td>${htmlEsc(u.role)}</td>
                 <td>${htmlEsc(u.contactNumber || 'N/A')}</td>
@@ -721,7 +721,7 @@ unset($_SESSION['update_message']);
         div.innerHTML = `
             <button class="close-btn" onclick="closeUserDetails()">Close</button>
             <h3>User Details</h3>
-            <img src="${u.photoURL || '../assets/images/default_profile.png'}" style="width:100px;height:100px;border-radius:50%;object-fit:cover;" alt="">
+            <img src="${u.photoURL || '../styles/images/default_profile.png'}" style="width:100px;height:100px;border-radius:50%;object-fit:cover;" alt="">
             <p><strong>Name:</strong> <input type="text" id="userFirstName" value="${htmlEsc(u.firstName)}"> <input type="text" id="userLastName" value="${htmlEsc(u.lastName)}"></p>
             <p><strong>Email:</strong> ${htmlEsc(u.email)}</p>
             <p><strong>Role:</strong> <input type="text" id="userRole" value="${htmlEsc(u.role)}" ${isAdmin ? 'readonly' : ''}></p>
@@ -778,7 +778,7 @@ unset($_SESSION['update_message']);
         const icon  = input.nextElementSibling.querySelector('img');
         const show  = input.type === 'password';
         input.type = show ? 'text' : 'password';
-        icon.src   = show ? '../assets/images/open-eye-icon.png' : '../assets/images/closed-eye-icon.png';
+        icon.src   = show ? '../styles/images/open-eye-icon.png' : '../styles/images/closed-eye-icon.png';
     };
 </script>
 
@@ -805,7 +805,7 @@ unset($_SESSION['update_message']);
         const btn   = document.createElement('button');
         btn.type = 'button'; btn.className = 'delete-btn';
         btn.onclick = () => group.remove();
-        const icon  = Object.assign(document.createElement('img'), { src: '../assets/images/delete_icon.png', alt: 'Delete' });
+        const icon  = Object.assign(document.createElement('img'), { src: '../styles/images/delete_icon.png', alt: 'Delete' });
         btn.appendChild(icon); group.appendChild(input); group.appendChild(btn);
         return group;
     }
@@ -842,7 +842,7 @@ unset($_SESSION['update_message']);
         if (!dateInput.value)   { dateInput.classList.add('error');   document.getElementById('date-error').textContent   = 'Please enter a date.'; err = true; }
         if (!actionInput.value) { actionInput.classList.add('error'); document.getElementById('action-error').textContent = 'Please enter an action.'; err = true; }
         if (err) return;
-        fetch('../CRUD - light poles/add_repair.php', {
+        fetch('../firebase/repairs/add_repair.php', {
             method: 'POST', body: new FormData(document.getElementById('add-repair-form'))
         })
         .then(r => r.json())
@@ -871,7 +871,7 @@ unset($_SESSION['update_message']);
     }
 
     function saveRepair(id, date, action, status) {
-        fetch('../CRUD - light poles/edit_repair.php', {
+        fetch('../firebase/repairs/edit_repair.php', {
             method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: `id=${encodeURIComponent(id)}&date=${encodeURIComponent(date)}&action=${encodeURIComponent(action)}&status=${encodeURIComponent(status)}`
         })
@@ -882,7 +882,7 @@ unset($_SESSION['update_message']);
 
     function deleteRepair(id) {
         showCustomModal('Delete this repair record?', '', () => {
-            fetch('../CRUD - light poles/delete_repair.php', {
+            fetch('../firebase/repairs/delete_repair.php', {
                 method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                 body: `id=${id}`
             })
@@ -893,7 +893,7 @@ unset($_SESSION['update_message']);
     }
 
     function updateStatus(id, newStatus) {
-        fetch('../CRUD - light poles/update_repair_status.php', {
+        fetch('../firebase/repairs/update_repair_status.php', {
             method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: `id=${encodeURIComponent(id)}&status=${encodeURIComponent(newStatus)}`
         })
@@ -976,7 +976,7 @@ unset($_SESSION['update_message']);
         w.document.write(`<!DOCTYPE html><html><head><title>Print - ${title}</title>
         <style>@page{margin:2cm}body{font-family:Arial,sans-serif}.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;border-bottom:2px solid #000;padding-bottom:10px}.logo{width:200px;height:auto}h2{color:#000;font-size:24px}table{border-collapse:collapse;width:100%;margin-top:20px}th,td{border:1px solid #000;padding:8px;text-align:left}th{background-color:#f2f2f2}</style>
         </head><body>
-        <div class="header"><h2>${title}</h2><img src="../assets/images/barangay_irisan_logo.png" class="logo" alt="Barangay Logo"></div>
+        <div class="header"><h2>${title}</h2><img src="../styles/images/barangay_irisan_logo.png" class="logo" alt="Barangay Logo"></div>
         ${content.innerHTML}</body></html>`);
         w.document.close();
         w.onload = () => { w.focus(); w.print(); w.onafterprint = () => w.close(); };

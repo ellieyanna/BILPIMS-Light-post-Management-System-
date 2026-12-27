@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '../database/db_connect.php';
+include '../firebase/database/db_connect.php';
 
 if (empty($_SESSION['uid'])) {
     header("Location: ../index.php");
@@ -30,11 +30,11 @@ $stmt->close();$conn->close();
 </head>
 <body class="page-bg">
 <div class="site-header">
-    <a href="committee_home.php"><img src="../assets/images/back_icon.png" alt="Back" class="header-back-btn"></a>
-    <img src="../assets/images/barangay_irisan_logo.png" alt="Logo" class="header-logo">
+    <a href="committee_home.php"><img src="../styles/images/back_icon.png" alt="Back" class="header-back-btn"></a>
+    <img src="../styles/images/barangay_irisan_logo.png" alt="Logo" class="header-logo">
     <h1><?php echo htmlspecialchars($area);?></h1>
     <div class="search-bar"><input type="text" id="searchInput" placeholder="Search..." oninput="filterPoles()"></div>
-    <div style="margin-left:auto;"><div class="profile-button" onclick="toggleProfileModal()"><img id="profilePhoto" src="../assets/images/default_profile.png" alt="Profile"></div></div>
+    <div style="margin-left:auto;"><div class="profile-button" onclick="toggleProfileModal()"><img id="profilePhoto" src="../styles/images/default_profile.png" alt="Profile"></div></div>
 </div>
 <div class="lightpost-grid">
     <?php foreach($lightposts as $post):?>
@@ -47,7 +47,7 @@ $stmt->close();$conn->close();
 </div>
 <div id="profileModal" class="profile-modal">
     <div class="profile-header">
-        <div class="profile-photo-container"><img id="profilePhotoLarge" src="../assets/images/default_profile.png" alt="Profile Photo" class="profile-photo"><button class="change-photo-btn" onclick="document.getElementById('photoInput').click()">+</button></div>
+        <div class="profile-photo-container"><img id="profilePhotoLarge" src="../styles/images/default_profile.png" alt="Profile Photo" class="profile-photo"><button class="change-photo-btn" onclick="document.getElementById('photoInput').click()">+</button></div>
         <div class="profile-name"><h2 id="fullNameDisplay"></h2><p id="emailDisplay"></p><p id="roleDisplay"></p></div>
     </div>
     <button class="close-btn" onclick="closeProfileModal()">&times;</button>
@@ -55,9 +55,9 @@ $stmt->close();$conn->close();
         <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)" style="display:none;">
         <button onclick="showChangePasswordForm()">Change Password</button>
         <form id="changePasswordForm" class="change-password-form">
-            <div class="password-input-wrapper"><input type="password" id="currentPassword" placeholder="Current Password"><div class="show-password-container" onclick="togglePassword('currentPassword')"><img src="../assets/images/closed-eye-icon.png" alt="Show Password"></div></div>
-            <div class="password-input-wrapper"><input type="password" id="newPassword" placeholder="New Password"><div class="show-password-container" onclick="togglePassword('newPassword')"><img src="../assets/images/closed-eye-icon.png" alt="Show Password"></div></div>
-            <div class="password-input-wrapper"><input type="password" id="confirmPassword" placeholder="Confirm New Password"><div class="show-password-container" onclick="togglePassword('confirmPassword')"><img src="../assets/images/closed-eye-icon.png" alt="Show Password"></div></div>
+            <div class="password-input-wrapper"><input type="password" id="currentPassword" placeholder="Current Password"><div class="show-password-container" onclick="togglePassword('currentPassword')"><img src="../styles/images/closed-eye-icon.png" alt="Show Password"></div></div>
+            <div class="password-input-wrapper"><input type="password" id="newPassword" placeholder="New Password"><div class="show-password-container" onclick="togglePassword('newPassword')"><img src="../styles/images/closed-eye-icon.png" alt="Show Password"></div></div>
+            <div class="password-input-wrapper"><input type="password" id="confirmPassword" placeholder="Confirm New Password"><div class="show-password-container" onclick="togglePassword('confirmPassword')"><img src="../styles/images/closed-eye-icon.png" alt="Show Password"></div></div>
             <div class="form-buttons"><button type="button" onclick="hideChangePasswordForm()" class="back-button">Back</button><button type="submit" class="update-button">Change Password</button></div>
         </form>
         <button onclick="showDeleteAccountConfirmation()" class="delete-account-btn">Delete Account</button>
@@ -89,9 +89,9 @@ $stmt->close();$conn->close();
     window.logout=async()=>{try{await signOut(auth);window.location.href='../index.php';}catch(err){showMessage('Error: '+err.message);}};
     window.showViewCommitteeModal=()=>{document.getElementById('viewCommitteeModal').style.display='block';loadCommittee();};
     window.closeViewCommitteeModal=()=>{document.getElementById('viewCommitteeModal').style.display='none';};
-    async function loadCommittee(){const ul=document.getElementById('userList');ul.innerHTML='Loading...';const snap=await get(dbRef(db,'users'));const users=snap.val();if(!users){ul.innerHTML='No members found.';return;}let html='<table><tr><th>Photo</th><th>Name</th><th>Email</th><th>Role</th><th>Contact</th></tr>';Object.values(users).filter(u=>u.emailVerified==='verified'||u.role==='admin').sort((a,b)=>{if(a.role==='admin'&&b.role!=='admin')return -1;if(a.role!=='admin'&&b.role==='admin')return 1;return`${a.firstName} ${a.lastName}`.localeCompare(`${b.firstName} ${b.lastName}`);}).forEach(u=>{const isAdmin=u.role==='admin';html+=`<tr style="${isAdmin?'background:pink;':'background:lightblue;'}"><td><img src="${u.photoURL||'../assets/images/default_profile.png'}" class="user-photo" alt=""></td><td>${esc(u.firstName)} ${esc(u.lastName)}</td><td>${esc(u.email)}</td><td>${esc(u.role)}</td><td>${esc(u.contactNumber||'N/A')}</td></tr>`;});ul.innerHTML=html+'</table>';}
+    async function loadCommittee(){const ul=document.getElementById('userList');ul.innerHTML='Loading...';const snap=await get(dbRef(db,'users'));const users=snap.val();if(!users){ul.innerHTML='No members found.';return;}let html='<table><tr><th>Photo</th><th>Name</th><th>Email</th><th>Role</th><th>Contact</th></tr>';Object.values(users).filter(u=>u.emailVerified==='verified'||u.role==='admin').sort((a,b)=>{if(a.role==='admin'&&b.role!=='admin')return -1;if(a.role!=='admin'&&b.role==='admin')return 1;return`${a.firstName} ${a.lastName}`.localeCompare(`${b.firstName} ${b.lastName}`);}).forEach(u=>{const isAdmin=u.role==='admin';html+=`<tr style="${isAdmin?'background:pink;':'background:lightblue;'}"><td><img src="${u.photoURL||'../styles/images/default_profile.png'}" class="user-photo" alt=""></td><td>${esc(u.firstName)} ${esc(u.lastName)}</td><td>${esc(u.email)}</td><td>${esc(u.role)}</td><td>${esc(u.contactNumber||'N/A')}</td></tr>`;});ul.innerHTML=html+'</table>';}
     function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-    window.togglePassword=id=>{const input=document.getElementById(id),icon=input.nextElementSibling.querySelector('img'),show=input.type==='password';input.type=show?'text':'password';icon.src=show?'../assets/images/open-eye-icon.png':'../assets/images/closed-eye-icon.png';};
+    window.togglePassword=id=>{const input=document.getElementById(id),icon=input.nextElementSibling.querySelector('img'),show=input.type==='password';input.type=show?'text':'password';icon.src=show?'../styles/images/open-eye-icon.png':'../styles/images/closed-eye-icon.png';};
     let _cb=null;
     window.showCustomModal=(text,cb)=>{document.getElementById('modalText').textContent=text;document.getElementById('customModal').style.display='block';_cb=cb;};
     document.getElementById('modalConfirm').addEventListener('click',()=>{document.getElementById('customModal').style.display='none';if(_cb)_cb();_cb=null;});

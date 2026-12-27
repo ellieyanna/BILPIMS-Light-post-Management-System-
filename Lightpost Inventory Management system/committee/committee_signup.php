@@ -32,7 +32,7 @@
     <div class="input-group">
         <label for="password">Password:</label>
         <input type="password" id="password" placeholder="Enter your password" disabled oninput="validatePassword()">
-        <div class="show-password-container" onclick="togglePassword()"><img id="eye-icon" src="../assets/images/closed-eye-icon.png" alt="Show Password"></div>
+        <div class="show-password-container" onclick="togglePassword()"><img id="eye-icon" src="../styles/images/closed-eye-icon.png" alt="Show Password"></div>
     </div>
     <div id="error-message" class="field-error"></div>
     <button class="signup-submit" id="signup-btn" onclick="signUp()" disabled>Sign Up</button>
@@ -50,7 +50,7 @@
     window.validateEmail=function(){const email=document.getElementById('email').value,valid=emailRegex.test(email);setDisabled('password',!valid);if(!valid)setDisabled('signup-btn',true);validatePassword();};
     window.validatePassword=function(){const pw=document.getElementById('password').value,err=document.getElementById('error-message'),ok=passwordRegex.test(pw);setDisabled('signup-btn',!ok);err.textContent=(pw.length>0&&!ok)?'Password must be 8+ chars with letters and digits or special chars.':'';}; 
     window.signUp=async function(){const firstName=document.getElementById('firstName').value.trim(),lastName=document.getElementById('lastName').value.trim(),email=document.getElementById('email').value.trim(),password=document.getElementById('password').value,errEl=document.getElementById('error-message');errEl.textContent='';if(!firstName||!lastName||!email||!password){errEl.textContent='Please fill in all fields.';return;}try{const methods=await fetchSignInMethodsForEmail(auth,email);if(methods.length>0){errEl.textContent='An account with this email already exists.';return;}const{user}=await createUserWithEmailAndPassword(auth,email,password);await set(ref(db,'users/'+user.uid),{firstName,lastName,email,role:'',emailVerified:'not yet verified'});await signOut(auth);showSuccessToast('Sign-up complete! You can log in once the admin verifies your account.');setTimeout(()=>{window.location.href='committee_login.php';},5000);}catch(err){console.error(err);errEl.textContent='Sign-up failed. Please try again.';}};
-    window.togglePassword=function(){const field=document.getElementById('password'),icon=document.getElementById('eye-icon'),show=field.type==='password';field.type=show?'text':'password';icon.src=show?'../assets/images/open-eye-icon.png':'../assets/images/closed-eye-icon.png';};
+    window.togglePassword=function(){const field=document.getElementById('password'),icon=document.getElementById('eye-icon'),show=field.type==='password';field.type=show?'text':'password';icon.src=show?'../styles/images/open-eye-icon.png':'../styles/images/closed-eye-icon.png';};
     function showSuccessToast(msg){const t=Object.assign(document.createElement('div'),{className:'success-toast',textContent:msg});document.body.appendChild(t);setTimeout(()=>{t.classList.add('hide');setTimeout(()=>t.remove(),500);},4500);}
 </script>
 </body>

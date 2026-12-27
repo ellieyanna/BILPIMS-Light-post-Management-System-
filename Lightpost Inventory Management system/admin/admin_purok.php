@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '../database/db_connect.php';
+include '../firebase/database/db_connect.php';
 
 if (empty($_SESSION['uid'])) {
     header("Location: ../index.php");
@@ -150,16 +150,16 @@ $conn->close();
 
 <div class="site-header">
     <a href="admin_home.php">
-        <img src="../assets/images/back_icon.png" alt="Back" class="header-back-btn">
+        <img src="../styles/images/back_icon.png" alt="Back" class="header-back-btn">
     </a>
-    <img src="../assets/images/barangay_irisan_logo.png" alt="Logo" class="header-logo">
+    <img src="../styles/images/barangay_irisan_logo.png" alt="Logo" class="header-logo">
     <h1><?php echo htmlspecialchars($area); ?></h1>
     <div class="search-bar">
         <input type="text" id="searchInput" placeholder="Search..." oninput="filterPoles()">
     </div>
     <div class="icons" style="margin-left:auto; display:flex; align-items:center; gap:12px;">
         <div class="profile-button" onclick="toggleProfileModal()">
-            <img id="profilePhoto" src="../assets/images/default_profile.png" alt="Profile">
+            <img id="profilePhoto" src="../styles/images/default_profile.png" alt="Profile">
         </div>
         <button class="deleted-files-btn" onclick="goToTrashbin()">
             <i class="fas fa-trash-restore"></i> Deleted Files
@@ -221,7 +221,7 @@ $conn->close();
 <div id="profileModal" class="profile-modal">
     <div class="profile-header">
         <div class="profile-photo-container">
-            <img id="profilePhotoLarge" src="../assets/images/default_profile.png" alt="Profile Photo" class="profile-photo">
+            <img id="profilePhotoLarge" src="../styles/images/default_profile.png" alt="Profile Photo" class="profile-photo">
             <button class="change-photo-btn" onclick="document.getElementById('photoInput').click()">+</button>
         </div>
         <div class="profile-name">
@@ -246,19 +246,19 @@ $conn->close();
             <div class="password-input-wrapper">
                 <input type="password" id="currentPassword" placeholder="Current Password">
                 <div class="show-password-container" onclick="togglePassword('currentPassword')">
-                    <img src="../assets/images/closed-eye-icon.png" alt="Show Password">
+                    <img src="../styles/images/closed-eye-icon.png" alt="Show Password">
                 </div>
             </div>
             <div class="password-input-wrapper">
                 <input type="password" id="newPassword" placeholder="New Password">
                 <div class="show-password-container" onclick="togglePassword('newPassword')">
-                    <img src="../assets/images/closed-eye-icon.png" alt="Show Password">
+                    <img src="../styles/images/closed-eye-icon.png" alt="Show Password">
                 </div>
             </div>
             <div class="password-input-wrapper">
                 <input type="password" id="confirmPassword" placeholder="Confirm New Password">
                 <div class="show-password-container" onclick="togglePassword('confirmPassword')">
-                    <img src="../assets/images/closed-eye-icon.png" alt="Show Password">
+                    <img src="../styles/images/closed-eye-icon.png" alt="Show Password">
                 </div>
             </div>
             <div class="form-buttons">
@@ -271,7 +271,7 @@ $conn->close();
             <div class="password-input-wrapper">
                 <input type="password" id="currentPasswordEmail" placeholder="Current Password">
                 <div class="show-password-container" onclick="togglePassword('currentPasswordEmail')">
-                    <img src="../assets/images/closed-eye-icon.png" alt="Show Password">
+                    <img src="../styles/images/closed-eye-icon.png" alt="Show Password">
                 </div>
             </div>
             <div class="password-input-wrapper">
@@ -486,7 +486,7 @@ $conn->close();
             const isVerified = isAdmin || u.emailVerified === 'verified';
             const rowStyle   = isAdmin ? 'style="background-color:pink;"' : isVerified ? 'style="background-color:lightblue;"' : '';
             html += `<tr ${rowStyle}>
-                <td><img src="${u.photoURL || '../assets/images/default_profile.png'}" class="user-photo" alt=""></td>
+                <td><img src="${u.photoURL || '../styles/images/default_profile.png'}" class="user-photo" alt=""></td>
                 <td>${htmlEsc(u.firstName)} ${htmlEsc(u.lastName)}</td>
                 <td>${htmlEsc(u.email)}</td><td>${htmlEsc(u.role)}</td>
                 <td>${htmlEsc(u.contactNumber || 'N/A')}</td>
@@ -509,7 +509,7 @@ $conn->close();
         div.innerHTML = `
             <button class="close-btn" onclick="closeUserDetails()">Close</button>
             <h3>User Details</h3>
-            <img src="${u.photoURL || '../assets/images/default_profile.png'}" style="width:100px;height:100px;border-radius:50%;object-fit:cover;" alt="">
+            <img src="${u.photoURL || '../styles/images/default_profile.png'}" style="width:100px;height:100px;border-radius:50%;object-fit:cover;" alt="">
             <p><strong>Name:</strong> <input type="text" id="userFirstName" value="${htmlEsc(u.firstName)}"> <input type="text" id="userLastName" value="${htmlEsc(u.lastName)}"></p>
             <p><strong>Email:</strong> ${htmlEsc(u.email)}</p>
             <p><strong>Role:</strong> <input type="text" id="userRole" value="${htmlEsc(u.role)}" ${isAdmin ? 'readonly' : ''}></p>
@@ -566,7 +566,7 @@ $conn->close();
         const icon  = input.nextElementSibling.querySelector('img');
         const show  = input.type === 'password';
         input.type = show ? 'text' : 'password';
-        icon.src   = show ? '../assets/images/open-eye-icon.png' : '../assets/images/closed-eye-icon.png';
+        icon.src   = show ? '../styles/images/open-eye-icon.png' : '../styles/images/closed-eye-icon.png';
     };
 </script>
 
