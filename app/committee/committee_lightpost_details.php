@@ -2,6 +2,11 @@
 session_start();
 include '../database/db_connect.php';
 
+if (empty($_SESSION['uid'])) {
+    header("Location: ../index.php");
+    exit();
+}
+
 // Remove debug output in production
 error_reporting(0);
 ini_set('display_errors', 0);

@@ -1,6 +1,11 @@
 <?php
 session_start();
 include '../database/db_connect.php';
+
+if (empty($_SESSION['uid'])) {
+    header("Location: ../index.php");
+    exit();
+}
 if(!isset($_GET['area'])){header("Location: committee_home.php");exit();}
 $area=trim($_GET['area']);
 $stmt=$conn->prepare("SELECT pole_number FROM lightposts WHERE area=? AND deleted_at IS NULL ORDER BY pole_number");

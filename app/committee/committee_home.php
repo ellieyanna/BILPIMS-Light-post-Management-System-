@@ -1,6 +1,11 @@
 <?php
 session_start();
 include '../database/db_connect.php';
+
+if (empty($_SESSION['uid'])) {
+    header("Location: ../index.php");
+    exit();
+}
 function getUniqueAreas($conn){$stmt=$conn->prepare("SELECT DISTINCT area FROM lightposts WHERE deleted_at IS NULL ORDER BY area");$stmt->execute();return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);}
 $buttons=array_column(getUniqueAreas($conn),'area');
 $conn->close();
